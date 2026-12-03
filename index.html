@@ -83,7 +83,7 @@ header {
 /* Hero */
 .hero {
   display:grid;
-  grid-template-columns:1.15fr .85fr;
+  grid-template-columns:.85fr 1.15fr;
   gap:40px;
   align-items:center;
   padding:55px 0 30px;
@@ -209,8 +209,8 @@ h1 {
   background:rgba(56,185,166,.15);
 }
 .affiliate .core2-img {
-  width:56px;
-  height:66px;
+  width:49px;
+  height:58px;
   flex-shrink:0;
   image-rendering:auto;
   filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));
@@ -508,9 +508,13 @@ footer .brand-mini img {
 
 /* Responsive */
 @media (max-width:860px) {
-  .hero { grid-template-columns:1fr; gap:28px; padding-top:40px; }
-  .hero-art { order:-1; }
-  .hero-art img { max-height:280px; }
+  .hero {
+    grid-template-columns:0.9fr 1.1fr;
+    gap:20px;
+    padding-top:36px;
+    align-items:center;
+  }
+  .hero-art img { max-height:220px; }
   .os { grid-template-columns:1fr; }
   .os-shot { min-height:180px; order:-1; }
 }
@@ -566,6 +570,9 @@ footer .brand-mini img {
 
 <main>
 <section class="hero">
+  <div class="hero-art">
+    <img src="assets/mantis-splash.png" alt="MantisCore neon mantis" width="319" height="501">
+  </div>
   <div class="intro">
     <div class="kicker">praying mantis to the core</div>
     <h1>Explore.<br>Many directions.</h1>
@@ -574,9 +581,6 @@ footer .brand-mini img {
       of applications, creative tools, simulations and experiences
       built for the M5Stack Core2. The Core2 is an affordable dev board that has a powerful esp32 chip and touch screen.
     </p>
-  </div>
-  <div class="hero-art">
-    <img src="assets/mantis-splash.png" alt="MantisCore neon mantis" width="319" height="501">
   </div>
 </section>
 
@@ -602,7 +606,7 @@ footer .brand-mini img {
   <a href="https://www.amazon.com/dp/B0H79XYB8R/?tag=5t31th-20"
      target="_blank"
      rel="sponsored noopener">
-    <img src="assets/core2-small.png" alt="M5Stack Core2" width="56" height="66" class="core2-img">
+    <img src="assets/core2-small.png" alt="M5Stack Core2" width="49" height="58" class="core2-img">
     GET THE Core 2 HARDWARE YOU NEED affiliate link supports the project ↗
   </a>
 </div>
