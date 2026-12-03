@@ -1023,7 +1023,6 @@ footer .brand-mini img {
   // Depth strengths (far moves least, near moves most)
   const depth = { bg: 0.25, mid: 0.55, fg: 1.0 };
   const max = 14; // px at full tilt
-  let useGyro = false;
   let tx = 0, ty = 0; // target -1..1
   let cx = 0, cy = 0; // current smoothed
 
@@ -1039,7 +1038,6 @@ footer .brand-mini img {
   requestAnimationFrame(paint);
 
   function onScroll() {
-    if (useGyro) return;
     const r = scene.getBoundingClientRect();
     const midY = r.top + r.height / 2;
     const vh = window.innerHeight || 1;
@@ -1047,42 +1045,13 @@ footer .brand-mini img {
     tx = ty * 0.4;
   }
 
-  function onOrient(e) {
-    const g = e.gamma || 0;       // left-right
-    const b = (e.beta || 0) - 45; // front-back, centered around upright
-    tx = Math.max(-1, Math.min(1, g / 28));
-    ty = Math.max(-1, Math.min(1, b / 28));
-  }
-
-  function enableGyro() {
-    useGyro = true;
-    window.addEventListener("deviceorientation", onOrient, { passive: true });
-  }
-
-  if (typeof DeviceOrientationEvent !== "undefined" &&
-      typeof DeviceOrientationEvent.requestPermission === "function") {
-    const once = () => {
-      DeviceOrientationEvent.requestPermission()
-        .then(s => { if (s === "granted") enableGyro(); })
-        .catch(() => {});
-      window.removeEventListener("touchend", once);
-      window.removeEventListener("click", once);
-    };
-    window.addEventListener("touchend", once, { passive: true });
-    window.addEventListener("click", once);
-  } else if ("ondeviceorientation" in window) {
-    enableGyro();
-  }
-
   // Pointer hover parallax on desktop
   scene.addEventListener("pointermove", (e) => {
-    if (useGyro) return;
     const r = scene.getBoundingClientRect();
     tx = ((e.clientX - r.left) / r.width) * 2 - 1;
     ty = ((e.clientY - r.top) / r.height) * 2 - 1;
   });
   scene.addEventListener("pointerleave", () => {
-    if (useGyro) return;
     tx = 0; ty = 0;
   });
 
