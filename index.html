@@ -83,10 +83,10 @@ header {
 /* Hero */
 .hero {
   display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:40px;
+  grid-template-columns:auto 1fr;
+  gap:28px;
   align-items:center;
-  padding:55px 0 30px;
+  padding:28px 0 20px;
 }
 .kicker {
   color:var(--teal);
@@ -110,21 +110,25 @@ h1 {
 .hero-art {
   position:relative;
   display:flex;
-  justify-content:center;
+  justify-content:flex-start;
   align-items:center;
+  width:fit-content;
+  max-width:100%;
 }
 .hero-art img {
-  max-width:100%;
+  display:block;
+  width:auto;
   height:auto;
-  max-height:380px;
-  border-radius:16px;
-  box-shadow:0 0 60px var(--glow), 0 20px 40px rgba(0,0,0,.45);
+  max-height:240px;
+  max-width:100%;
+  border-radius:14px;
+  box-shadow:0 0 28px var(--glow), 0 10px 20px rgba(0,0,0,.35);
   object-fit:contain;
 }
 .hero-art::after {
   content:"";
   position:absolute;
-  inset:-20px;
+  inset:-8px;
   background:radial-gradient(ellipse at center, var(--glow) 0%, transparent 70%);
   z-index:-1;
   pointer-events:none;
@@ -509,12 +513,12 @@ footer .brand-mini img {
 /* Responsive */
 @media (max-width:860px) {
   .hero {
-    grid-template-columns:0.9fr 1.1fr;
-    gap:20px;
-    padding-top:36px;
+    grid-template-columns:auto 1fr;
+    gap:14px;
+    padding:20px 0 16px;
     align-items:center;
   }
-  .hero-art img { max-height:220px; }
+  .hero-art img { max-height:150px; }
   .os { grid-template-columns:1fr; }
   .os-shot { min-height:180px; order:-1; }
 }
@@ -571,7 +575,7 @@ footer .brand-mini img {
 <main>
 <section class="hero">
   <div class="hero-art">
-    <img src="assets/mantis-splash.png" alt="MantisCore neon mantis" width="319" height="501">
+    <img src="assets/mantis-splash.png" alt="MantisCore neon mantis" width="200" height="314">
   </div>
   <div class="intro">
     <div class="kicker">praying mantis to the core</div>
